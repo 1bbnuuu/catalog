@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Product Catalog - Minimalist</title>
+    <style>
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .animate-fade-up {
+            animation: fadeUp 0.8s ease forwards;
+        }
+
+        .animate-fade-up-delay {
+            animation: fadeUp 0.8s ease 0.2s backwards;
+        }
+
+        .animate-slide-in {
+            animation: slideInRight 0.5s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: #000000;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .card-enter {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .card-enter-active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-white text-black">
+<header id="header" class="sticky top-0 bg-white z-50 border-b border-gray-200 transition-shadow duration-300">
+  <nav class="max-w-7xl mx-auto px-6 py-6 flex justify-between items-center" x-data="{ open: false }">
+    <!-- Logo -->
+    <div class="text-2xl font-bold tracking-tight">CATALOG</div>
+
+    <!-- Desktop Menu -->
+    <ul class="hidden md:flex gap-8">
+      <li><a href="#featured" class="nav-link relative text-sm hover:opacity-60 transition-opacity duration-300">Featured</a></li>
+      <li><a href="#catalog" class="nav-link relative text-sm hover:opacity-60 transition-opacity duration-300">Catalog</a></li>
+      <li><a href="#about" class="nav-link relative text-sm hover:opacity-60 transition-opacity duration-300">About</a></li>
+    </ul>
+
+    <!-- Mobile Menu Button -->
+    <button @click="open = !open" class="md:hidden focus:outline-none">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path :class="{'hidden': open, 'block': !open}" class="block" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        <path :class="{'block': open, 'hidden': !open}" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+
+    <!-- Mobile Dropdown -->
+    <div x-show="open" @click.away="open = false" class="absolute top-full left-0 w-full bg-white border-t border-gray-200 md:hidden">
+      <ul class="flex flex-col p-4 space-y-4 text-center">
+        <li><a href="#featured" class="nav-link block text-sm hover:opacity-60 transition-opacity duration-300">Featured</a></li>
+        <li><a href="#catalog" class="nav-link block text-sm hover:opacity-60 transition-opacity duration-300">Catalog</a></li>
+        <li><a href="#about" class="nav-link block text-sm hover:opacity-60 transition-opacity duration-300">About</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+
+    <section class="max-w-7xl mx-auto px-6 py-20 pb-12">
+        <h1 class="text-6xl font-light tracking-tight mb-4 animate-fade-up">Discover Our Collection</h1>
+        <p class="text-lg text-gray-600 max-w-2xl animate-fade-up-delay">Explore our carefully curated selection of premium products designed for modern living.</p>
+    </section>
+
+    <section id="featured" class="max-w-7xl mx-auto px-6 py-16">
+        <h2 class="text-3xl font-light tracking-tight mb-12 flex items-center gap-4">
+            Featured Products
+            <span class="flex-1 h-px bg-gradient-to-r from-gray-200 to-transparent"></span>
+        </h2>
+        <div id="featuredCard" 
+        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-8">
+            <!-- Featured Product -->
+        </div>
+    </section>
+
+    <section id="catalog" class="max-w-7xl mx-auto px-6 py-16">
+        <h2 class="text-3xl font-light tracking-tight mb-12 flex items-center gap-4">
+            Full Catalog
+            <span class="flex-1 h-px bg-gradient-to-r from-gray-200 to-transparent"></span>
+        </h2>
+        <div id="catalogCard"
+        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+            <!-- Catalog Product -->
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white mt-20">
+        <div class="max-w-7xl mx-auto px-6 py-12 text-center">
+            <div class="text-2xl font-bold tracking-tight mb-4">CATALOG</div>
+            <p class="opacity-70">&copy; 2025 Catalog. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Header scroll effect
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('shadow-lg');
+            } else {
+                header.classList.remove('shadow-lg');
+            }
+        });
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for card animations
+        const cards = document.querySelectorAll('.product-card');
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('card-enter-active');
+                    }, index * 100);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        cards.forEach(card => {
+            card.classList.add('card-enter');
+            observer.observe(card);
+        });
+    </script>
+    <script>
+        function cleanNumber(value) {
+    return parseInt(String(value).replace(/[^0-9]/g, ""), 10) || "";
+}
+
+        async function fetchFeatured(sheetGid, containerID){
+            const baseUrl= "https://docs.google.com/spreadsheets/d/e/2PACX-1vS6oaOlDyzLxLBZLuczfui17gI6riIuouPJzUymScQsMTFWM2EBsgkZMHKCV5gALU9n54ZG8p0m3wj0/pub";
+            const url= `${baseUrl}?gid=${sheetGid}&single=true&output=csv`;
+            
+            const respond = await fetch(url);
+            const csvText = await respond.text();
+
+            const parsed = Papa.parse(csvText, {header:true});
+            const rows = parsed.data;
+
+            const container = document.getElementById(containerID);
+            container.innerHTML = "";
+
+            rows.forEach((row,i)=>{
+                if(!row.id) return;
+
+                const div = document.createElement("div");
+                div.innerHTML= `
+                <div class="product-card group border border-gray-200 overflow-hidden cursor-pointer transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:border-black">
+                    <div class="relative h-80 bg-gray-100 overflow-hidden">
+                        <img src="${row.gambar || ""}" alt="${row.nama || ""}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                        <div class="absolute top-4 right-4 bg-black text-white px-3 py-2 text-sm font-medium animate-slide-in">${row.kelas || ""}</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-xs text-gray-500 uppercase tracking-widest mb-2">${row.jenis || ""}</div>
+                        <h3 class="text-lg font-normal tracking-tight mb-4">${row.nama || ""}</h3>
+                        <div class="flex items-center gap-4">
+                            <span class="text-xl font-medium">${cleanNumber(row.harga)}</span>
+                            <span class="text-base text-gray-500 line-through">${cleanNumber(row.discount)}</span>
+                        </div>
+                    </div>
+                </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        fetchFeatured(0, "featuredCard");
+
+        async function fetchCatalog(sheetGid, containerID){
+            const baseUrl= "https://docs.google.com/spreadsheets/d/e/2PACX-1vS6oaOlDyzLxLBZLuczfui17gI6riIuouPJzUymScQsMTFWM2EBsgkZMHKCV5gALU9n54ZG8p0m3wj0/pub";
+            const url= `${baseUrl}?gid=${sheetGid}&single=true&output=csv`;
+            
+            const respond = await fetch(url);
+            const csvText = await respond.text();
+
+            const parsed = Papa.parse(csvText, {header:true});
+            const rows = parsed.data;
+
+            const container = document.getElementById(containerID);
+            container.innerHTML = "";
+
+            rows.forEach((row,i)=>{
+                if(!row.id) return;
+
+                const div = document.createElement("div");
+                div.innerHTML= `
+                <div class="product-card group border border-gray-200 overflow-hidden cursor-pointer transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:border-black">
+                    <div class="relative h-80 bg-gray-100 overflow-hidden">
+                        <img src="${row.gambar || ""}" alt="${row.nama || ""}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                        <div class="absolute top-4 right-4 bg-black text-white px-3 py-2 text-sm font-medium animate-slide-in">${row.kelas || ""}</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-xs text-gray-500 uppercase tracking-widest mb-2">${row.jenis || ""}</div>
+                        <h3 class="text-lg font-normal tracking-tight mb-4">${row.nama || ""}</h3>
+                        <div class="flex items-center gap-4">
+                            <span class="text-xl font-medium">${row.harga || ""}</span>
+                            <span class="text-base text-gray-500 line-through">${row.discount || ""}</span>
+                        </div>
+                    </div>
+                </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        fetchCatalog(980287466, "catalogCard");
+    </script>
+
+</body>
+</html>
